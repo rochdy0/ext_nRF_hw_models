@@ -79,6 +79,22 @@ void nhw_aes_ecb_cheat_reset_t_ecb(void);
 void hw_temp_cheat_set_temperature(double t_degc);
 double hw_temp_cheat_get_temperature(void);
 
+/*
+ * Cheat interface to set / get the voltage (in V) applied to the analog input AIN<ain>
+ * (0V out of boot)
+ */
+void hw_ain_cheat_set_voltage(unsigned int ain, double volts);
+double hw_ain_cheat_get_voltage(unsigned int ain);
+
+/*
+ * Cheat interface to set / get the supply voltages (in V)
+ * VDDH is only available in SOCs which have that supply pin.
+ */
+void hw_vdd_cheat_set_voltage(double volts);
+double hw_vdd_cheat_get_voltage(void);
+void hw_vddh_cheat_set_voltage(double volts);
+double hw_vddh_cheat_get_voltage(void);
+
 #ifdef __cplusplus
 }
 #endif

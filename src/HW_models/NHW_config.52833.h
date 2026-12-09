@@ -68,6 +68,11 @@
 #define NHW_GPIO_PARTNER_GPIOTE {0, 0} /* GPIOTE nbr to which the DETECT signal(s) will be sent */
 #define NHW_GPIO_HAS_PIN_SENSE {1, 1} /* Per instance, does it have pin sense/detect mechanism */
 
+/* Analog inputs AIN0..7 are bonded to P0.02, P0.03, P0.04, P0.05, P0.28, P0.29, P0.30, P0.31 */
+#define NHW_AIN_NBR 8
+#define NHW_AIN_VDD_DEFAULT 3.0 /* V, also for VDDH */
+#define NHW_AIN_HAS_VDDH 1
+
 #define NHW_GPIOTE_TOTAL_INST 1
 #define NHW_GPIOTE_0 0
 #define NHW_GPIOTE_N_INT 1 /* Number of interrupts lines, common for all instances */

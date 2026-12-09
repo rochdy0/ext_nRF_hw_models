@@ -34,7 +34,7 @@ uint nhw_get_simu_real_conv_table(struct simu_real_conv_table_t **table) {
     DEF_ENTRY(RTC, 1),
     //DEF_ENTRY(QDEC,),
     //DEF_ENTRY(COMP,),
-    //DEF_ENTRY(LPCOMP,),
+    DEF_ENTRY(LPCOMP,),
     DEF_ENTRY(EGU, 0),
     DEF_ENTRY(EGU, 1),
     DEF_ENTRY(EGU, 2),

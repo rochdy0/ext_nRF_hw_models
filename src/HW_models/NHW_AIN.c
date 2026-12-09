@@ -26,6 +26,9 @@
 #include "bs_tracing.h"
 #include "NHW_config.h"
 #include "NHW_AIN.h"
+#if defined(NHW_LPCOMP_TOTAL_INST)
+#include "NHW_LPCOMP.h"
+#endif
 
 #ifndef NHW_AIN_NBR
 #error "This SOC variant does not define its analog inputs (NHW_AIN_NBR)"
@@ -36,6 +39,16 @@ static double vdd = NHW_AIN_VDD_DEFAULT;
 #if NHW_AIN_HAS_VDDH
 static double vddh = NHW_AIN_VDD_DEFAULT;
 #endif
+
+/*
+ * Let the analog peripherals models know that a voltage they may be using changed,
+ * so they can react right away (e.g. a comparator generating a crossing event)
+ */
+static void nhw_ain_notify_change(void) {
+#if defined(NHW_LPCOMP_TOTAL_INST)
+  nhw_LPCOMP_analog_input_changed();
+#endif
+}
 
 static void nhw_ain_check_index(unsigned int ain, const char *func) {
   if (ain >= NHW_AIN_NBR) {
@@ -71,6 +84,7 @@ void hw_ain_cheat_set_voltage(unsigned int ain, double volts) {
                                __func__, ain, volts, vdd);
   }
   ain_voltage[ain] = volts;
+  nhw_ain_notify_change();
 }
 
 /* Cheat interface to read back the voltage applied to AIN<ain> */
@@ -81,6 +95,7 @@ double hw_ain_cheat_get_voltage(unsigned int ain) {
 /* Cheat interface to set / get the VDD supply voltage */
 void hw_vdd_cheat_set_voltage(double volts) {
   vdd = volts;
+  nhw_ain_notify_change();
 }
 
 double hw_vdd_cheat_get_voltage(void) {

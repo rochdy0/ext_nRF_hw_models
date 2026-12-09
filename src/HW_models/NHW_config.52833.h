@@ -153,6 +153,12 @@
 #define NHW_RADIO_HAS_DF 1
 #define NHW_RADIO_HAS_CS 0
 
+#define NHW_LPCOMP_TOTAL_INST 1
+#define NHW_LPCOMP_0 0
+#define NHW_LPCOMP_INT_MAP {{0 , 19}} /*Only core,COMP_LPCOMP_IRQn*/
+#define NHW_LPCOMP_t_STARTUP 140 /* microseconds */
+#define NHW_LPCOMP_V_HYST 0.035 /* V, hysteresis (when enabled) */
+
 #define NHW_RNG_TOTAL_INST 1
 #define NHW_RNG_0 0
 #define NHW_RNG_INT_MAP {{0 , 13}} /*Only core,RNG_IRQn*/

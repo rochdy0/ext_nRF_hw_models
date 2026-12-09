@@ -165,6 +165,11 @@ typedef enum { //Note that, for performance, it is better to leave commented the
 
 //  18 0x40012000 QDEC
 //  19 0x40013000 LPCOMP
+  LPCOMP_EVENTS_READY,
+  LPCOMP_EVENTS_DOWN,
+  LPCOMP_EVENTS_UP,
+  LPCOMP_EVENTS_CROSS,
+
 //  19 0x40013000 COMP
 //  20 0x40014000 EGU
   EGU0_EVENTS_TRIGGERED_0, //Careful!: These EGU events (inside each instance) are assumed consecutive in the EGU model

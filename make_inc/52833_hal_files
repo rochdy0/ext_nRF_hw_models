@@ -6,6 +6,7 @@ src/nrfx/hal/nrf_rtc.c
 src/nrfx/hal/nrf_gpio.c
 src/nrfx/hal/nrf_temp.c
 src/nrfx/hal/nrf_lpcomp.c
+src/nrfx/hal/nrf_comp.c
 src/nrfx/hal/nrf_radio.c
 src/nrfx/hal/nrf_egu.c
 src/nrfx/hal/nrf_timer.c

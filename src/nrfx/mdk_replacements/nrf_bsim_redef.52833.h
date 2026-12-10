@@ -89,6 +89,9 @@ extern NRF_RNG_Type NRF_RNG_regs;
 extern NRF_TEMP_Type NRF_TEMP_regs;
 #undef NRF_TEMP_BASE
 #define NRF_TEMP_BASE                     (&NRF_TEMP_regs)
+extern NRF_COMP_Type NRF_COMP_regs;
+#undef NRF_COMP_BASE
+#define NRF_COMP_BASE                     (&NRF_COMP_regs)
 extern NRF_LPCOMP_Type NRF_LPCOMP_regs;
 #undef NRF_LPCOMP_BASE
 #define NRF_LPCOMP_BASE                   (&NRF_LPCOMP_regs)

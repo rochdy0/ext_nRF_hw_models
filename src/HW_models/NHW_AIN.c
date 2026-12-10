@@ -29,6 +29,9 @@
 #if defined(NHW_LPCOMP_TOTAL_INST)
 #include "NHW_LPCOMP.h"
 #endif
+#if defined(NHW_COMP_TOTAL_INST)
+#include "NHW_COMP.h"
+#endif
 
 #ifndef NHW_AIN_NBR
 #error "This SOC variant does not define its analog inputs (NHW_AIN_NBR)"
@@ -47,6 +50,9 @@ static double vddh = NHW_AIN_VDD_DEFAULT;
 static void nhw_ain_notify_change(void) {
 #if defined(NHW_LPCOMP_TOTAL_INST)
   nhw_LPCOMP_analog_input_changed();
+#endif
+#if defined(NHW_COMP_TOTAL_INST)
+  nhw_COMP_analog_input_changed();
 #endif
 }
 

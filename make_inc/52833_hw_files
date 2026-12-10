@@ -29,6 +29,7 @@ src/HW_models/NRF_GPIO.c
 src/HW_models/NHW_TEMP.c
 src/HW_models/NHW_AIN.c
 src/HW_models/NHW_LPCOMP.c
+src/HW_models/NHW_COMP.c
 src/HW_models/NHW_TIMER.c
 src/HW_models/NHW_UART.c
 src/HW_models/NHW_UART_backend_fifo.c

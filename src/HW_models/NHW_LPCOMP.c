@@ -28,8 +28,9 @@
  *  * Disabling the peripheral (ENABLE = 0) stops it, without generating any event.
  *  * System OFF and the ANADETECT signal are not modeled: the LPCOMP cannot wake up the
  *    device, and the ANADETECT register has no effect.
- *  * The COMP peripheral is not modeled. In real HW LPCOMP and COMP share the same
- *    peripheral ID, and only one of them can be used at a time.
+ *  * In real HW the LPCOMP and COMP share the same registers (and peripheral ID), and only
+ *    one of them can be used at a time. In these models they have separate registers.
+ *    Starting one while the other is enabled is reported with a warning.
  *  * Only PPI is supported (no DPPI).
  */
 
@@ -48,6 +49,9 @@
 #include "NHW_peri_types.h"
 #include "NHW_xPPI.h"
 #include "irq_ctrl.h"
+#if defined(NHW_COMP_TOTAL_INST)
+#include "NHW_COMP.h"
+#endif
 
 #if NHW_LPCOMP_TOTAL_INST > 1
 #error "This model only supports 1 instance so far"
@@ -78,6 +82,10 @@ static void nhw_lpcomp_init(void) {
 }
 
 NSI_TASK(nhw_lpcomp_init, HW_INIT, 100);
+
+bool nhw_LPCOMP_is_enabled(void) {
+  return (NRF_LPCOMP_regs.ENABLE & LPCOMP_ENABLE_ENABLE_Msk) == LPCOMP_ENABLE_ENABLE_Enabled;
+}
 
 /* VIN+: the voltage of the analog input selected by PSEL */
 static double lpcomp_vin_plus(void) {
@@ -140,7 +148,7 @@ static NHW_SIGNAL_EVENT_ns_si(LPCOMP, UP)
 static NHW_SIGNAL_EVENT_ns_si(LPCOMP, CROSS)
 
 void nhw_LPCOMP_TASK_START(void) {
-  if ((NRF_LPCOMP_regs.ENABLE & LPCOMP_ENABLE_ENABLE_Msk) != LPCOMP_ENABLE_ENABLE_Enabled) {
+  if (!nhw_LPCOMP_is_enabled()) {
     bs_trace_warning_time_line("LPCOMP: START triggered while the peripheral is disabled, "
                                "ignored\n");
     return;
@@ -148,6 +156,13 @@ void nhw_LPCOMP_TASK_START(void) {
   if (lpcomp_state != LPCOMP_IDLE) {
     return;
   }
+#if defined(NHW_COMP_TOTAL_INST)
+  if (nhw_COMP_is_enabled()) {
+    bs_trace_warning_time_line("LPCOMP: START triggered while the COMP is enabled. In real HW "
+                               "they share the same registers, and only one can be used at "
+                               "a time\n");
+  }
+#endif
   lpcomp_state = LPCOMP_STARTING;
   Timer_LPCOMP = nsi_hws_get_time() + NHW_LPCOMP_t_STARTUP;
   nsi_hws_find_next_event();
@@ -214,7 +229,7 @@ void nhw_LPCOMP_analog_input_changed(void) {
 }
 
 void nhw_LPCOMP_regw_sideeffects_ENABLE(void) {
-  if ((NRF_LPCOMP_regs.ENABLE & LPCOMP_ENABLE_ENABLE_Msk) != LPCOMP_ENABLE_ENABLE_Enabled) {
+  if (!nhw_LPCOMP_is_enabled()) {
     nhw_LPCOMP_TASK_STOP();
   }
 }

@@ -153,6 +153,13 @@
 #define NHW_RADIO_HAS_DF 1
 #define NHW_RADIO_HAS_CS 0
 
+#define NHW_COMP_TOTAL_INST 1
+#define NHW_COMP_0 0
+#define NHW_COMP_INT_MAP {{0 , 19}} /*Only core,COMP_LPCOMP_IRQn*/
+#define NHW_COMP_t_COMP_START 3 /* microseconds, comparator core startup */
+#define NHW_COMP_t_INT_REF_START 50 /* microseconds, internal (bandgap) reference startup */
+#define NHW_COMP_V_DIFFHYST 0.030 /* V, hysteresis in differential mode (when enabled) */
+
 #define NHW_LPCOMP_TOTAL_INST 1
 #define NHW_LPCOMP_0 0
 #define NHW_LPCOMP_INT_MAP {{0 , 19}} /*Only core,COMP_LPCOMP_IRQn*/

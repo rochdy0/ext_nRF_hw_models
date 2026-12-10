@@ -6,6 +6,8 @@
 #ifndef _NRF_HW_MODEL_LPCOMP_H
 #define _NRF_HW_MODEL_LPCOMP_H
 
+#include <stdbool.h>
+
 #ifdef __cplusplus
 extern "C"{
 #endif
@@ -26,6 +28,9 @@ void nhw_LPCOMP_TASK_SAMPLE(void);
  * (an AIN or VDD)
  */
 void nhw_LPCOMP_analog_input_changed(void);
+
+/* Is the LPCOMP enabled (ENABLE register) */
+bool nhw_LPCOMP_is_enabled(void);
 
 #ifdef __cplusplus
 }

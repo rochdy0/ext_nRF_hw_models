@@ -11,6 +11,7 @@
 #include "hal/nrf_gpiote.h"
 #include "hal/nrf_temp.h"
 #include "hal/nrf_lpcomp.h"
+#include "hal/nrf_comp.h"
 #include "hal/nrf_radio.h"
 #include "hal/nrf_egu.h"
 #include "hal/nrf_timer.h"
@@ -58,6 +59,7 @@ void nrf_hack_get_task_from_ptr(void *task_reg,
   } else IF_PER(RTC, 2, , rtc)
   } else IF_PER(TEMP, , , temp)
   } else IF_PER(LPCOMP, , , lpcomp)
+  } else IF_PER(COMP, , , comp)
   } else {
     NOT_KNOWN_TASK_ERROR;
     return; /* unreachable */

@@ -389,6 +389,12 @@
 #define NHW_TEMP_DPPI_MAP {2} /*Peri domain*/
 #define NHW_TEMP_t_TEMP 36 /* microseconds, Unknown, assuming by now same as 52833 & 5340 */
 #define NHW_TEMP_FBITS  2 /* fractional bits => 0.25C resolution */
+/* Reset values of the calibration registers A*, B* and T* */
+#define NHW_TEMP_CALIB_A {0x000002D6, 0x0000032D, 0x00000384, 0x000003E9, 0x0000046F, 0x00000522, \
+                          0x000005B7}
+#define NHW_TEMP_CALIB_B {0x00000FD6, 0x00000F76, 0x00000F8A, 0x00000FF8, 0x000000CC, 0x00000207, \
+                          0x00000558}
+#define NHW_TEMP_CALIB_T {0x000000E2, 0x00000002, 0x0000001F, 0x00000038, 0x0000004F, 0x00000066}
 
 #define NHW_TIMER_TOTAL_INST 7
 #define NHW_TIMER_00 0

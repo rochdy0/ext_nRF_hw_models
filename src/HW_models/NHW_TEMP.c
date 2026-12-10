@@ -62,68 +62,56 @@ double hw_temp_cheat_get_temperature(void) {
   return temperature;
 }
 
+#if defined(NHW_TEMP_CALIB_A)
+/*
+ * Reset values of the calibration registers, from the variant config:
+ * A0..A5, B0..B5 and T0..T4 (plus A6, B6 and T5 if the device has them)
+ */
+static const uint32_t temp_calib_a[] = NHW_TEMP_CALIB_A;
+static const uint32_t temp_calib_b[] = NHW_TEMP_CALIB_B;
+static const uint32_t temp_calib_t[] = NHW_TEMP_CALIB_T;
+
+#if defined(TEMP_A6_A6_Msk)
+#define TEMP_N_CALIB 7
+#else
+#define TEMP_N_CALIB 6
+#endif
+_Static_assert(sizeof(temp_calib_a) == TEMP_N_CALIB * sizeof(uint32_t),
+               "NHW_TEMP_CALIB_A does not match the device A registers");
+_Static_assert(sizeof(temp_calib_b) == TEMP_N_CALIB * sizeof(uint32_t),
+               "NHW_TEMP_CALIB_B does not match the device B registers");
+_Static_assert(sizeof(temp_calib_t) == (TEMP_N_CALIB - 1) * sizeof(uint32_t),
+               "NHW_TEMP_CALIB_T does not match the device T registers");
+#endif
+
 /**
  * Initialize the TEMP model
  */
 static void nhw_temp_init(void) {
   memset(&NRF_TEMP_regs, 0, sizeof(NRF_TEMP_regs));
-#if defined(NRF52833)
-  NRF_TEMP_regs.A0 = 0x00000326;
-  NRF_TEMP_regs.A1 = 0x00000348;
-  NRF_TEMP_regs.A2 = 0x000003AA;
-  NRF_TEMP_regs.A3 = 0x0000040E;
-  NRF_TEMP_regs.A4 = 0x000004BD;
-  NRF_TEMP_regs.A5 = 0x000005A3;
-  NRF_TEMP_regs.B0 = 0x00003FEF;
-  NRF_TEMP_regs.B1 = 0x00003FBE;
-  NRF_TEMP_regs.B2 = 0x00003FBE;
-  NRF_TEMP_regs.B3 = 0x00000012;
-  NRF_TEMP_regs.B4 = 0x00000124;
-  NRF_TEMP_regs.B5 = 0x0000027C;
-  NRF_TEMP_regs.T0 = 0x000000E2;
-  NRF_TEMP_regs.T1 = 0x00000000;
-  NRF_TEMP_regs.T2 = 0x00000019;
-  NRF_TEMP_regs.T3 = 0x0000003C;
-  NRF_TEMP_regs.T4 = 0x00000050;
-#elif defined(NRF5340)
-  NRF_TEMP_regs.A0 = 0x000002D9;
-  NRF_TEMP_regs.A1 = 0x00000322;
-  NRF_TEMP_regs.A2 = 0x00000355;
-  NRF_TEMP_regs.A3 = 0x000003DF;
-  NRF_TEMP_regs.A4 = 0x0000044E;
-  NRF_TEMP_regs.A5 = 0x000004B7;
-  NRF_TEMP_regs.B0 = 0x00000FC7;
-  NRF_TEMP_regs.B1 = 0x00000F71;
-  NRF_TEMP_regs.B2 = 0x00000F6C;
-  NRF_TEMP_regs.B3 = 0x00000FCB;
-  NRF_TEMP_regs.B4 = 0x0000004B;
-  NRF_TEMP_regs.B5 = 0x000000F6;
-  NRF_TEMP_regs.T0 = 0x000000E1;
-  NRF_TEMP_regs.T1 = 0x000000F9;
-  NRF_TEMP_regs.T2 = 0x00000010;
-  NRF_TEMP_regs.T3 = 0x00000026;
-  NRF_TEMP_regs.T4 = 0x0000003F;
-#elif defined(NRF54L15)
-  NRF_TEMP_regs.A0 = 0x000002D6;
-  NRF_TEMP_regs.A1 = 0x0000032D;
-  NRF_TEMP_regs.A2 = 0x00000384;
-  NRF_TEMP_regs.A3 = 0x000003E9;
-  NRF_TEMP_regs.A4 = 0x0000046F;
-  NRF_TEMP_regs.A5 = 0x00000522;
-  NRF_TEMP_regs.A6 = 0x000005B7;
-  NRF_TEMP_regs.B0 = 0x00000FD6;
-  NRF_TEMP_regs.B1 = 0x00000F76;
-  NRF_TEMP_regs.B2 = 0x00000F8A;
-  NRF_TEMP_regs.B3 = 0x00000FF8;
-  NRF_TEMP_regs.B4 = 0x000000CC;
-  NRF_TEMP_regs.B5 = 0x00000207;
-  NRF_TEMP_regs.B6 = 0x00000558;
-  NRF_TEMP_regs.T0 = 0x000000E2;
-  NRF_TEMP_regs.T1 = 0x00000002;
-  NRF_TEMP_regs.T2 = 0x0000001F;
-  NRF_TEMP_regs.T3 = 0x00000038;
-  NRF_TEMP_regs.T4 = 0x0000004F;
-  NRF_TEMP_regs.T5 = 0x00000066;
+#if defined(NHW_TEMP_CALIB_A)
+  NRF_TEMP_regs.A0 = temp_calib_a[0];
+  NRF_TEMP_regs.A1 = temp_calib_a[1];
+  NRF_TEMP_regs.A2 = temp_calib_a[2];
+  NRF_TEMP_regs.A3 = temp_calib_a[3];
+  NRF_TEMP_regs.A4 = temp_calib_a[4];
+  NRF_TEMP_regs.A5 = temp_calib_a[5];
+  NRF_TEMP_regs.B0 = temp_calib_b[0];
+  NRF_TEMP_regs.B1 = temp_calib_b[1];
+  NRF_TEMP_regs.B2 = temp_calib_b[2];
+  NRF_TEMP_regs.B3 = temp_calib_b[3];
+  NRF_TEMP_regs.B4 = temp_calib_b[4];
+  NRF_TEMP_regs.B5 = temp_calib_b[5];
+  NRF_TEMP_regs.T0 = temp_calib_t[0];
+  NRF_TEMP_regs.T1 = temp_calib_t[1];
+  NRF_TEMP_regs.T2 = temp_calib_t[2];
+  NRF_TEMP_regs.T3 = temp_calib_t[3];
+  NRF_TEMP_regs.T4 = temp_calib_t[4];
+#if defined(TEMP_A6_A6_Msk)
+  NRF_TEMP_regs.A6 = temp_calib_a[6];
+  NRF_TEMP_regs.B6 = temp_calib_b[6];
+  NRF_TEMP_regs.T5 = temp_calib_t[5];
+#endif
 #endif
 
   TEMP_hw_started = false;

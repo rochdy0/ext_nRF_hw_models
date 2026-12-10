@@ -277,6 +277,10 @@
 #define NHW_TEMP_DPPI_MAP {1} /*Network core*/
 #define NHW_TEMP_t_TEMP 36 /* microseconds */
 #define NHW_TEMP_FBITS  2 /* fractional bits => 0.25C resolution */
+/* Reset values of the calibration registers A*, B* and T* */
+#define NHW_TEMP_CALIB_A {0x000002D9, 0x00000322, 0x00000355, 0x000003DF, 0x0000044E, 0x000004B7}
+#define NHW_TEMP_CALIB_B {0x00000FC7, 0x00000F71, 0x00000F6C, 0x00000FCB, 0x0000004B, 0x000000F6}
+#define NHW_TEMP_CALIB_T {0x000000E1, 0x000000F9, 0x00000010, 0x00000026, 0x0000003F}
 
 #define NHW_TIMER_TOTAL_INST 6
 #define NHW_TIMER_APP0 0

@@ -176,6 +176,10 @@
 #define NHW_TEMP_INT_MAP {{0 , 12}} /*Only core,TEMP_IRQn*/
 #define NHW_TEMP_t_TEMP 36 /* microseconds */
 #define NHW_TEMP_FBITS  2 /* fractional bits => 0.25C resolution */
+/* Reset values of the calibration registers A*, B* and T* */
+#define NHW_TEMP_CALIB_A {0x00000326, 0x00000348, 0x000003AA, 0x0000040E, 0x000004BD, 0x000005A3}
+#define NHW_TEMP_CALIB_B {0x00003FEF, 0x00003FBE, 0x00003FBE, 0x00000012, 0x00000124, 0x0000027C}
+#define NHW_TEMP_CALIB_T {0x000000E2, 0x00000000, 0x00000019, 0x0000003C, 0x00000050}
 
 #define NHW_TIMER_TOTAL_INST 5
 #define NHW_TIMER_0 0

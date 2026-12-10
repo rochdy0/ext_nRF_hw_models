@@ -19,6 +19,9 @@
 #if defined(NRF52833) || defined(NRF52833_XXAA)
 #include "NHW_config.52833.h"
 
+#elif defined(NRF52840) || defined(NRF52840_XXAA)
+#include "NHW_config.52840.h"
+
 #elif defined(NRF5340) || defined(NRF5340_XXAA_NETWORK) || defined(NRF5340_XXAA_APPLICATION)
 #include "NHW_config.5340.h"
 

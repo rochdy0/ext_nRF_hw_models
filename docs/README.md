@@ -7,6 +7,7 @@ This includes Zephyr SW.
 
 These models include models of peripherals for an
 [nRF52833](https://docs.nordicsemi.com/category/nrf52833-category),
+an [nRF52840](https://docs.nordicsemi.com/category/nrf52840-category),
 an [nRF5340](https://docs.nordicsemi.com/category/nrf5340-category),
 and several
 [nRF54 devices](https://docs.nordicsemi.com/r/bundle/additionalresources/page/additionalresources/nrf54l-series),

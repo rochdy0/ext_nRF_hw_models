@@ -11,6 +11,7 @@ endif
 
 default: \
  NRF52833 \
+ NRF52840 \
  NRF5340 \
  NRF54LS05 \
  NRF54L15 \
@@ -20,6 +21,9 @@ compile: NRF52833
 
 NRF52833:
 	@$(MAKE) --no-print-directory -f 52833.mk install
+
+NRF52840:
+	@$(MAKE) --no-print-directory -f 52840.mk install
 
 NRF5340:
 	@$(MAKE) --no-print-directory -f 5340.mk hw install
@@ -53,6 +57,7 @@ NRF54LM20:
 
 .PHONY: \
  NRF52833 \
+ NRF52840 \
  NRF5340 \
  NRF5340_hal_net NRF5340_hal_app \
  NRF54LS05 \

@@ -640,7 +640,7 @@ void* nrfhw_nmvc_flash_get_base_address(uint inst){
 	return (void*)&hw_nvmc_st[inst].flash_st.storage;
 }
 
-#if defined(NRF52833)
+#if defined(NRF52833) || defined(NRF52840)
 NVM_BACKEND_PARAMS_CALLBACS(uicr, uicr[0])
 NVM_BACKEND_PARAMS_CALLBACS(flash, flash[0])
 #elif defined(NRF5340)
@@ -658,7 +658,7 @@ static void nvmc_register_cmd_args(void){
   }
 
   static bs_args_struct_t args_struct_toadd[] = {
-#if defined(NRF52833)
+#if defined(NRF52833) || defined(NRF52840)
     NVM_BACKEND_PARAMS(uicr, uicr[0], UICR),
     NVM_BACKEND_PARAMS(flash, flash[0], FLASH),
 #elif defined(NRF5340)

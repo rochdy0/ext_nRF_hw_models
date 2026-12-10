@@ -18,7 +18,15 @@ if(CONFIG_SOC_SERIES_BSIM_NRFXX)
  https://babblesim.github.io/folder_structure_and_env.html")
   endif()
 
-  if(CONFIG_SOC_SERIES_BSIM_NRF52X)
+  if(CONFIG_BOARD_NRF52840BSIM)
+    file(STRINGS make_inc/52840_hw_files HW_MODEL_SRCS)
+    file(STRINGS make_inc/52840_hal_files HAL_SRCS)
+    set(VARIANT_HW_FLAGS
+        -DNRF52840_XXAA
+        -DNRF52840
+    )
+    set(VARIANT_HAL_FLAGS ${VARIANT_HW_FLAGS})
+  elseif(CONFIG_SOC_SERIES_BSIM_NRF52X)
     file(STRINGS make_inc/52833_hw_files HW_MODEL_SRCS)
     file(STRINGS make_inc/52833_hal_files HAL_SRCS)
     set(VARIANT_HW_FLAGS

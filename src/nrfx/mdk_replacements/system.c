@@ -5,7 +5,7 @@
  */
 #include <stdint.h>
 
-#if defined(NRF5340_XXAA_NETWORK) || defined(NRF52833) \
+#if defined(NRF5340_XXAA_NETWORK) || defined(NRF52833) || defined(NRF52840) \
 	|| defined(NRF54L15_XXAA)
 
 #define __SYSTEM_CLOCK_DEFAULT      (64000000UL)

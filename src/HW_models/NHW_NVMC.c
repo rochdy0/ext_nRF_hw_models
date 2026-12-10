@@ -367,9 +367,11 @@ void nhw_nvmc_regw_sideeffects_ERASEPAGE(uint inst) {
   nhw_nvmc_erase_page(inst, NRF_NVMC_regs[inst].ERASEPAGE);
 }
 
+#if defined(NVMC_ERASEPCR0_ERASEPCR0_Msk) /* Not in all nRF52 (e.g. nRF52840) */
 void nhw_nvmc_regw_sideeffects_ERASEPCR0(uint inst) {
   nhw_nvmc_erase_page(inst, NRF_NVMC_regs[inst].ERASEPCR0);
 }
+#endif
 
 void nhw_nvmc_regw_sideeffects_ERASEUICR(uint inst) {
   NRF_NVMC_regs[inst].ERASEUICR &= 1;

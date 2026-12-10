@@ -53,13 +53,21 @@ NRF_CCM_Type NRF_CCM_regs;
 static uint nhw_CCM_dppi_map[NHW_CCM_TOTAL_INST] = NHW_CCM_DPPI_MAP;
 #endif
 
+#if defined(CCM_HEADERMASK_HEADERMASK_Msk)
+#define CCM_HEADERMASK NRF_CCM_regs.HEADERMASK
+#else
+#define CCM_HEADERMASK 0xE3 /* No HEADERMASK register (e.g. nRF52840): fixed mask */
+#endif
+
 static uint32_t CCM_INTEN; //interrupt enable
 static bool decryption_ongoing;
 
 static void nhw_aes_ccm_init(void) {
   memset(&NRF_CCM_regs, 0, sizeof(NRF_CCM_regs));
   NRF_CCM_regs.MODE = 0x01;
+#if defined(CCM_HEADERMASK_HEADERMASK_Msk)
   NRF_CCM_regs.HEADERMASK= 0xE3;
+#endif
   NRF_CCM_regs.MAXPACKETSIZE = 0xFB;
   CCM_INTEN = 0;
   decryption_ongoing = false;
@@ -150,7 +158,7 @@ static void nrf_ccm_encrypt_tx(void) {
 
   nonce_calc(iv, tx_pkt_ctr, pkt_direction, ccm_nonce);
 
-  aad = inptr[0] & NRF_CCM_regs.HEADERMASK;
+  aad = inptr[0] & CCM_HEADERMASK;
 
   BLECrypt_if_encrypt_packet(aad, //Additional Authentication data
       (uint8_t*)&inptr[3],      // Packet payload to be encrypted
@@ -203,7 +211,7 @@ static void nrf_ccm_decrypt_rx(bool crc_error) {
 
   nonce_calc(iv, rx_pkt_ctr, pkt_direction, ccm_nonce);
 
-  aad = inptr[0] & NRF_CCM_regs.HEADERMASK;
+  aad = inptr[0] & CCM_HEADERMASK;
 
   BLECrypt_if_decrypt_packet(aad, //Additional Authentication data
       (uint8_t*)&inptr[3], //as received from the air (including a MIC if has_mic)

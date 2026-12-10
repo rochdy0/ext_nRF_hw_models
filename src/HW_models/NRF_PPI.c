@@ -402,7 +402,9 @@ static const ppi_event_table_t ppi_events_table[] = { //better keep same order a
     {RADIO_EVENTS_MHRMATCH,&NRF_RADIO_regs.EVENTS_MHRMATCH},
     {RADIO_EVENTS_SYNC,    &NRF_RADIO_regs.EVENTS_SYNC},
     {RADIO_EVENTS_PHYEND,  &NRF_RADIO_regs.EVENTS_PHYEND},
+#if NHW_RADIO_HAS_DF
     {RADIO_EVENTS_CTEPRESENT,&NRF_RADIO_regs.EVENTS_CTEPRESENT},
+#endif
 
     {UARTE0_EVENTS_CTS      , &NRF_UARTE_regs[0].EVENTS_CTS      },
     {UARTE0_EVENTS_NCTS     , &NRF_UARTE_regs[0].EVENTS_NCTS     },

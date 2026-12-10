@@ -172,6 +172,12 @@
 #define NHW_RTC_HAS_SHORT_COMP_CLEAR 0
 #define NHW_RTC_N_CC {3, 4, 4}
 
+#define NHW_SAADC_TOTAL_INST 1
+#define NHW_SAADC_0 0
+#define NHW_SAADC_INT_MAP {{0 , 7}} /*Only core,SAADC_IRQn*/
+#define NHW_SAADC_t_CONV 2 /* microseconds, conversion time (after the acquisition time) */
+#define NHW_SAADC_V_REF_INTERNAL 0.6 /* V, internal reference */
+
 #define NHW_TEMP_TOTAL_INST 1
 #define NHW_TEMP_0 0
 #define NHW_TEMP_INT_MAP {{0 , 12}} /*Only core,TEMP_IRQn*/

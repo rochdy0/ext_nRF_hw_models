@@ -13,6 +13,7 @@ src/nrfx/hal/nrf_nvmc.c
 src/nrfx/hal/nrf_clock.c
 src/nrfx/hal/nrf_gpiote.c
 src/nrfx/hal/nrf_rng.c
+src/nrfx/hal/nrf_saadc.c
 src/nrfx/hal/nrf_aar.c
 src/nrfx/hal/nrf_ppi.c
 src/nrfx/hal/nrf_ecb.c

@@ -15,6 +15,7 @@
 #include "hal/nrf_timer.h"
 #include "hal/nrf_clock.h"
 #include "hal/nrf_rng.h"
+#include "hal/nrf_saadc.h"
 #include "hal/nrf_aar.h"
 #include "hal/nrf_ppi.h"
 #include "hal/nrf_ecb.h"
@@ -36,6 +37,7 @@ void nrf_hack_get_task_from_ptr(void *task_reg,
   } else IF_PER(UARTE, 0, , uarte)
   } else IF_PER(UARTE, 1, , uarte)
   } else IF_PER(RNG, , , rng)
+  } else IF_PER(SAADC, , , saadc)
   } else IF_PER(GPIOTE, , , gpiote)
   } else IF_PER(TIMER, 0, , timer)
   } else IF_PER(TIMER, 1, , timer)

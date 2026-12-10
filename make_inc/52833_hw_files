@@ -38,5 +38,6 @@ src/HW_models/NHW_52_FICR.c
 src/HW_models/NHW_FICR_common.c
 src/HW_models/NRF_GPIOTE.c
 src/HW_models/NHW_RNG.c
+src/HW_models/NHW_SAADC.c
 src/HW_models/weak_stubs.c
 src/HW_models/NHW_CLOCK.c

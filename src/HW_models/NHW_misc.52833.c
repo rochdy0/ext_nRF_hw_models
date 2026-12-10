@@ -20,7 +20,7 @@ uint nhw_get_simu_real_conv_table(struct simu_real_conv_table_t **table) {
     //SPI0-1
     DEF_ENTRY(NFCT,),
     DEF_ENTRY(GPIOTE,),
-    //DEF_ENTRY(SAADC,)
+    DEF_ENTRY(SAADC,),
     DEF_ENTRY(TIMER, 0),
     DEF_ENTRY(TIMER, 1),
     DEF_ENTRY(TIMER, 2),

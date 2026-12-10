@@ -83,6 +83,9 @@
 extern NRF_AAR_Type NRF_AAR_regs;
 #undef NRF_AAR_BASE
 #define NRF_AAR_BASE                      (&NRF_AAR_regs)
+extern NRF_SAADC_Type NRF_SAADC_regs;
+#undef NRF_SAADC_BASE
+#define NRF_SAADC_BASE                    (&NRF_SAADC_regs)
 extern NRF_RNG_Type NRF_RNG_regs;
 #undef NRF_RNG_BASE
 #define NRF_RNG_BASE                      (&NRF_RNG_regs)

@@ -24,6 +24,7 @@
 #include "NHW_AAR.h"
 #include "NHW_AES_CCM.h"
 #include "NRF_GPIOTE.h"
+#include "NHW_SAADC.h"
 #include "NHW_RNG.h"
 #include "NRF_PPI.h"
 #include "NHW_RTC.h"
@@ -162,6 +163,10 @@ static const ppi_tasks_table_t ppi_tasks_table[]={ //just the ones we may use
     { (void*)&NRF_GPIOTE_regs[0].TASKS_CLR[7],  nrf_gpiote_TASKS_CLR_7},
 
     //SAADC
+    { (void*)&NRF_SAADC_regs.TASKS_START          , nhw_SAADC_TASK_START},
+    { (void*)&NRF_SAADC_regs.TASKS_SAMPLE         , nhw_SAADC_TASK_SAMPLE},
+    { (void*)&NRF_SAADC_regs.TASKS_STOP           , nhw_SAADC_TASK_STOP},
+    { (void*)&NRF_SAADC_regs.TASKS_CALIBRATEOFFSET, nhw_SAADC_TASK_CALIBRATEOFFSET},
 
     //TIMER0:
     { (void*)&NRF_TIMER_regs[0].TASKS_CAPTURE[0],  nhw_timer0_TASK_CAPTURE_0},
@@ -425,6 +430,13 @@ static const ppi_event_table_t ppi_events_table[] = { //better keep same order a
     {GPIOTE_EVENTS_IN_6, &NRF_GPIOTE_regs[0].EVENTS_IN[6]},
     {GPIOTE_EVENTS_IN_7, &NRF_GPIOTE_regs[0].EVENTS_IN[7]},
     {GPIOTE_EVENTS_PORT, &NRF_GPIOTE_regs[0].EVENTS_PORT},
+
+    {SAADC_EVENTS_STARTED,       &NRF_SAADC_regs.EVENTS_STARTED},
+    {SAADC_EVENTS_END,           &NRF_SAADC_regs.EVENTS_END},
+    {SAADC_EVENTS_DONE,          &NRF_SAADC_regs.EVENTS_DONE},
+    {SAADC_EVENTS_RESULTDONE,    &NRF_SAADC_regs.EVENTS_RESULTDONE},
+    {SAADC_EVENTS_CALIBRATEDONE, &NRF_SAADC_regs.EVENTS_CALIBRATEDONE},
+    {SAADC_EVENTS_STOPPED,       &NRF_SAADC_regs.EVENTS_STOPPED},
 
     {TIMER0_EVENTS_COMPARE_0, &NRF_TIMER_regs[0].EVENTS_COMPARE[0]},
     {TIMER0_EVENTS_COMPARE_1, &NRF_TIMER_regs[0].EVENTS_COMPARE[1]},
